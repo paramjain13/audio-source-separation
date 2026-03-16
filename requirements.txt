@@ -1,0 +1,27 @@
+# Core dependencies
+torch>=2.0.0
+torchaudio>=2.0.0
+numpy>=1.24.0
+scipy>=1.10.0
+soundfile>=0.12.0
+pyyaml>=6.0
+matplotlib>=3.7.0
+
+# Audio processing
+librosa>=0.10.0
+
+# Evaluation metrics (optional — install for full evaluation)
+pesq>=0.0.4
+pystoi>=0.3.3
+
+# Model export (optional — install for edge deployment)
+onnx>=1.14.0
+onnxruntime>=1.15.0
+
+# For TFLite export (optional — large dependencies)
+# onnx-tf>=1.10.0
+# tensorflow>=2.13.0
+
+# Jupyter notebook support (optional)
+jupyter>=1.0.0
+ipywidgets>=8.0.0

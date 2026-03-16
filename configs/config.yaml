@@ -1,0 +1,48 @@
+# Configuration for Real-Time Audio Source Separation System
+# All hyperparameters in one place for easy experimentation
+
+audio:
+  sample_rate: 16000       # 16kHz — captures speech up to 8kHz (Nyquist)
+  n_fft: 512               # FFT size — gives 257 frequency bins
+  hop_length: 128          # Hop between STFT frames — 8ms at 16kHz
+  win_length: 512          # Window length — 32ms at 16kHz
+  segment_length: 32000    # 2 seconds of audio per training sample
+
+model:
+  in_channels: 1           # Single-channel magnitude spectrogram
+  base_filters: 16         # Starting number of filters (doubles each encoder block)
+  depth: 4                 # Number of encoder/decoder blocks
+  dropout: 0.1             # Dropout in bottleneck for regularization
+
+training:
+  batch_size: 16           # Reduce to 8 if running on CPU/limited memory
+  learning_rate: 0.001
+  weight_decay: 0.00001
+  epochs: 50
+  early_stopping_patience: 7
+  scheduler_patience: 3
+  scheduler_factor: 0.5
+  loss_weights:
+    l1_spec: 0.7           # L1 loss on masked spectrogram
+    si_sdr: 0.3            # SI-SDR loss on reconstructed waveform
+
+data:
+  snr_range: [-5, 20]      # Mix speech + noise at random SNR in this range (dB)
+  num_train: 2000          # Number of training mixtures to generate
+  num_val: 400             # Number of validation mixtures
+  num_test: 200            # Number of test mixtures
+  noise_types:             # Types of noise environments
+    - white
+    - babble
+    - traffic
+    - music
+    - cafe
+    - typing
+    - air_conditioning
+    - rain
+    - wind
+    - crowd
+
+export:
+  onnx_opset: 13
+  tflite_quantize: true    # Apply INT8 post-training quantization
